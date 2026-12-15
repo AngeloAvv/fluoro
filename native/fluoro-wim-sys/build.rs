@@ -2,7 +2,8 @@
 //!
 //! wimlib is built the way its own `configure --without-ntfs-3g --without-fuse` would: no
 //! system library is needed (its XML, SHA-1 and compression code is its own), only a C99
-//! compiler with GNU extensions (gcc or clang; clang-cl on Windows with the MSVC toolchain).
+//! compiler with GNU extensions (gcc or clang). On Windows that is clang from llvm-mingw, for the
+//! `*-pc-windows-gnullvm` targets: wimlib is written for MinGW headers and does not build with MSVC.
 //! `config.h` is written here from the target instead of by autoconf.
 
 use std::env;
@@ -129,7 +130,9 @@ fn main() {
         build.define("_WIN32_WINNT", "0x0600");
         build
             .flag_if_supported("-municode")
-            .flag_if_supported("-mno-ms-bitfields");
+            .flag_if_supported("-mno-ms-bitfields")
+            .flag_if_supported("-Wno-error=incompatible-pointer-types");
+        check_stat_layout(&out);
     } else {
         build.flag_if_supported("-fvisibility=hidden");
     }
@@ -142,9 +145,29 @@ fn main() {
 
     if windows {
         println!("cargo:rustc-link-lib=ntdll");
+        println!("cargo:rustc-link-lib=advapi32");
     } else {
         println!("cargo:rustc-link-lib=pthread");
     }
+}
+
+/// wimlib hands a `struct stat` to the CRT's `_wstat64`, which writes a `struct _stat64`. Recent
+/// clang rejects the nominal mismatch; this proves the two have the same size so that silencing
+/// it is safe, and fails the build if a toolchain ever makes them differ.
+fn check_stat_layout(out: &Path) {
+    let source = out.join("stat_layout.c");
+    fs::write(
+        &source,
+        "#include <sys/types.h>\n#include <sys/stat.h>\n_Static_assert(sizeof(struct stat) == sizeof(struct _stat64), \"struct stat and struct _stat64 differ\");\n",
+    )
+    .expect("write stat_layout.c");
+    cc::Build::new()
+        .file(&source)
+        .define("_FILE_OFFSET_BITS", "64")
+        .define("__MINGW_USE_VC2005_COMPAT", None)
+        .cargo_metadata(false)
+        .try_compile("stat_layout_check")
+        .expect("struct stat and struct _stat64 must have the same layout for wimlib");
 }
 
 /// What `configure` would have detected, per target.
@@ -207,7 +230,7 @@ fn config_header(os: &str) -> String {
     for define in defines {
         header.push_str(&format!("#define {define} 1\n"));
     }
-    header.push_str("#define PACKAGE_NAME \"wimlib\"\n#define PACKAGE_VERSION \"1.14.4\"\n");
+    header.push_str("#define PACKAGE_NAME \"wimlib\"\n#define PACKAGE_VERSION \"1.14.4\"\n#define PACKAGE_BUGREPORT \"https://github.com/AngeloAvv/fluoro/issues\"\n");
 
     header
 }

@@ -1,0 +1,19 @@
+name: Install llvm-mingw
+
+inputs:
+  version:
+    description: llvm-mingw release tag
+    default: '20261202'
+
+runs:
+  using: composite
+  steps:
+    - name: Download and put llvm-mingw on the PATH
+      shell: pwsh
+      working-directory: ${{ runner.temp }}
+      run: |
+        $host_arch = if ('${{ runner.arch }}' -eq 'ARM64') { 'aarch64' } else { 'x86_64' }
+        $name = "llvm-mingw-${{ inputs.version }}-ucrt-$host_arch"
+        Invoke-WebRequest "https://github.com/mstorsjo/llvm-mingw/releases/download/${{ inputs.version }}/$name.zip" -OutFile llvm-mingw.zip
+        Expand-Archive llvm-mingw.zip -DestinationPath .
+        "$PWD\$name\bin" >> $env:GITHUB_PATH

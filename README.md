@@ -48,7 +48,8 @@ the same flow, on every desktop OS, for any image you throw at it** 🚀
 | Platform | Status |
 |---|---|
 | 🐧 Linux (x64, arm64) | ✅ `.deb` and AppImage |
-| 🪟 Windows (x64, arm64) | ✅ installer and portable zip |
+| 🪟 Windows (x64) | ✅ installer and portable zip |
+| 🪟 Windows (arm64) | 🔜 waiting for a Flutter SDK for Windows arm64 hosts |
 | 🍎 macOS | 🔜 planned right after 0.1.0 |
 
 ## 📦 Install
@@ -90,8 +91,10 @@ Flutter UI (fluent_ui)  ──  dart:ffi  ──▶  fluoro-ffi  ──▶  fluo
 - A recent stable [Rust](https://rustup.rs) toolchain (`cargo` must be on your `PATH`)
 - `libclang` (for ffigen)
 - Linux only: `clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev`
-- Windows only: Visual Studio with the C++ desktop workload and LLVM `clang-cl` (set `CC=clang-cl`: wimlib needs GNU C
-  extensions that `cl.exe` does not have)
+- Windows only: Visual Studio with the C++ desktop workload (for the Flutter runner), plus
+  [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) on your `PATH` and the Rust target
+  `rustup target add x86_64-pc-windows-gnullvm` (or `aarch64-pc-windows-gnullvm`): the native code is built with the MinGW
+  flavour of LLVM because wimlib does not build with MSVC
 
 ### Run it
 

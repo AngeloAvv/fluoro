@@ -63,6 +63,14 @@ Future<void> main(List<String> args) => build(args, (input, output) async {
     });
 
 String? _rustTriple(OS os, Architecture architecture) {
+  if (os == OS.windows) {
+    return switch (architecture) {
+      Architecture.x64 => 'x86_64-pc-windows-gnullvm',
+      Architecture.arm64 => 'aarch64-pc-windows-gnullvm',
+      _ => throw UnsupportedError('Unsupported target $os/$architecture'),
+    };
+  }
+
   final isHost = os == OS.current && architecture == Architecture.current;
   if (isHost) {
     return null;
@@ -71,8 +79,6 @@ String? _rustTriple(OS os, Architecture architecture) {
   return switch ((os, architecture)) {
     (OS.linux, Architecture.x64) => 'x86_64-unknown-linux-gnu',
     (OS.linux, Architecture.arm64) => 'aarch64-unknown-linux-gnu',
-    (OS.windows, Architecture.x64) => 'x86_64-pc-windows-msvc',
-    (OS.windows, Architecture.arm64) => 'aarch64-pc-windows-msvc',
     (OS.macOS, Architecture.x64) => 'x86_64-apple-darwin',
     (OS.macOS, Architecture.arm64) => 'aarch64-apple-darwin',
     _ => throw UnsupportedError('Unsupported target $os/$architecture'),

@@ -5,7 +5,7 @@ Windows packages: a portable zip and an Inno Setup installer, for one architectu
 
 Run it on a Windows machine of the target architecture: Flutter cannot cross-build Windows, so x64 packages are
 built on x64 Windows and arm64 packages on Windows on ARM (or pass -Bundle with a release bundle built there).
-Needs fvm (unless -Bundle), cargo with the matching MSVC target, and Inno Setup 6.3+ (ISCC.exe) for the installer.
+Needs fvm (unless -Bundle), cargo with the matching `*-pc-windows-gnullvm` target and llvm-mingw on the PATH, and Inno Setup 6.3+ (ISCC.exe) for the installer.
 Output goes to dist\ (override with $env:FLUORO_DIST_DIR).
 #>
 [CmdletBinding()]

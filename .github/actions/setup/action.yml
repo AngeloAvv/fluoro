@@ -4,6 +4,9 @@ inputs:
   flutter:
     description: Install Flutter and generate the Dart sources
     default: 'true'
+  targets:
+    description: Extra Rust targets to install (comma separated)
+    default: ''
 
 runs:
   using: composite
@@ -12,6 +15,7 @@ runs:
       uses: dtolnay/rust-toolchain@stable
       with:
         components: rustfmt, clippy
+        targets: ${{ inputs.targets }}
     - name: Cache Rust build
       uses: Swatinem/rust-cache@v2
       with:
@@ -26,8 +30,10 @@ runs:
     - name: Generate the C header and the Dart bindings
       if: ${{ inputs.flutter == 'true' }}
       shell: bash
+      env:
+        FLUORO_WIM_SYS_SKIP_BUILD: '1'
       run: |
-        cargo build --manifest-path native/Cargo.toml --package fluoro-ffi
+        cargo check --manifest-path native/Cargo.toml --package fluoro-ffi
         dart run ffigen --config ffigen.yaml
     - name: Generate intermediates
       if: ${{ inputs.flutter == 'true' }}

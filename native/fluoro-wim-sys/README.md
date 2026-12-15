@@ -14,7 +14,9 @@ Raw bindings to **wimlib 1.14.4**, vendored in `vendor/wimlib` and compiled stat
   source list in `build.rs` against `libwim_la_SOURCES` in the release's `Makefile.am` and the
   `HAVE_*` list in `config_header` against what `./configure` reports.
 - **Windows:** `build.rs` compiles wimlib's Win32 backend with the MinGW flags of its
-  `configure.ac`; the MSVC toolchain needs clang-cl (`CC=clang-cl`) because wimlib uses GNU C
-  extensions. Never compiled on Windows yet.
+  `configure.ac`, with clang from [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) for the
+  `x86_64-pc-windows-gnullvm` and `aarch64-pc-windows-gnullvm` targets (see `/.cargo/config.toml`).
+  wimlib is written for MinGW headers: it does not build with MSVC (upstream does not support it
+  either). The resulting DLL imports only Windows system DLLs.
 - **Type-checking another target** without its C compiler (clippy for Windows from Linux):
   set `FLUORO_WIM_SYS_SKIP_BUILD=1`; the C code is then not built, so nothing links.

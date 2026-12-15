@@ -110,9 +110,14 @@ install(FILES "${AOT_LIBRARY}" DESTINATION "${INSTALL_BUNDLE_DATA_DIR}"
 # The one-shot Flash helper (ADR 0002) sits next to the executable and the FFI library; the
 # app launches it elevated through UAC when the user presses Flash.
 set(FLUORO_NATIVE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../native")
-set(FLUORO_HELPER_EXE "${FLUORO_NATIVE_DIR}/target/release/fluoro_helper.exe")
+if(CMAKE_GENERATOR_PLATFORM MATCHES "ARM64" OR CMAKE_SYSTEM_PROCESSOR MATCHES "ARM64|aarch64")
+  set(FLUORO_RUST_TARGET "aarch64-pc-windows-gnullvm")
+else()
+  set(FLUORO_RUST_TARGET "x86_64-pc-windows-gnullvm")
+endif()
+set(FLUORO_HELPER_EXE "${FLUORO_NATIVE_DIR}/target/${FLUORO_RUST_TARGET}/release/fluoro_helper.exe")
 add_custom_target(fluoro_helper ALL
-  COMMAND cargo build --release --package fluoro-helper
+  COMMAND cargo build --release --package fluoro-helper --target ${FLUORO_RUST_TARGET}
           --manifest-path "${FLUORO_NATIVE_DIR}/Cargo.toml"
   COMMENT "Building fluoro_helper"
   VERBATIM)
