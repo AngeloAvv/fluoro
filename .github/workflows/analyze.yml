@@ -1,0 +1,23 @@
+name: Analyze and test Flutter
+
+on:
+  workflow_call:
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libclang-dev
+      - name: Setup
+        uses: ./.github/actions/setup
+      - name: Analyze
+        run: flutter analyze
+      - name: Analyze (fatal infos)
+        run: dart analyze --fatal-infos
+      - name: Test
+        run: flutter test

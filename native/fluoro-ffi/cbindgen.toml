@@ -1,0 +1,16 @@
+language = "C"
+include_guard = "FLUORO_H"
+no_includes = false
+sys_includes = ["stdint.h", "stdbool.h"]
+documentation = true
+documentation_style = "c99"
+cpp_compat = true
+
+[export]
+include = []
+
+[enum]
+prefix_with_name = true
+
+[parse]
+parse_deps = false

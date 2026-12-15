@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = ["fluoro-core", "fluoro-ffi", "fluoro-helper", "fluoro-wim-sys"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+
+[profile.release]
+panic = "unwind"
+lto = true
+strip = true

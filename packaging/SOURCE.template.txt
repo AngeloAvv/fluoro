@@ -1,0 +1,11 @@
+Fluoro {{VERSION}} is free software, licensed under the GNU General Public License v3 (see LICENSE).
+
+Corresponding source for this package:
+  version : {{VERSION}}
+  commit  : {{COMMIT}}
+  location: {{LOCATION}}
+
+Written offer: for three years after you received this package, ask the distributor you got it from
+for the complete corresponding source (including the build scripts under tool/package/, the native
+workspace under native/ and the Windows helper) and it will be provided at no more than the cost of
+physically performing the distribution.

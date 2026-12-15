@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Fluoro
+GenericName=Bootable USB creator
+Comment=Make bootable USB drives from Windows and Linux images
+Exec=fluoro
+Icon=fluoro
+Terminal=false
+Categories=Utility;
+Keywords=usb;iso;flash;bootable;image;
+StartupWMClass=it.angelocassano.fluoro

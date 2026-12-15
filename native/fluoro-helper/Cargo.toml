@@ -1,0 +1,14 @@
+[package]
+name = "fluoro-helper"
+description = "Windows-only elevated one-shot Flash helper (ADR 0002)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "fluoro_helper"
+path = "src/main.rs"
+
+[target.'cfg(windows)'.dependencies]
+fluoro-core = { path = "../fluoro-core" }

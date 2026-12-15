@@ -1,0 +1,35 @@
+name: Setup Flutter and Rust, get dependencies, generate sources
+
+inputs:
+  flutter:
+    description: Install Flutter and generate the Dart sources
+    default: 'true'
+
+runs:
+  using: composite
+  steps:
+    - name: Install Rust
+      uses: dtolnay/rust-toolchain@stable
+      with:
+        components: rustfmt, clippy
+    - name: Cache Rust build
+      uses: Swatinem/rust-cache@v2
+      with:
+        workspaces: native
+    - name: Install Flutter
+      if: ${{ inputs.flutter == 'true' }}
+      uses: kuhnroyal/flutter-fvm-config-action/setup@v3
+    - name: Get dependencies
+      if: ${{ inputs.flutter == 'true' }}
+      shell: bash
+      run: flutter pub get
+    - name: Generate the C header and the Dart bindings
+      if: ${{ inputs.flutter == 'true' }}
+      shell: bash
+      run: |
+        cargo build --manifest-path native/Cargo.toml --package fluoro-ffi
+        dart run ffigen --config ffigen.yaml
+    - name: Generate intermediates
+      if: ${{ inputs.flutter == 'true' }}
+      shell: bash
+      run: dart run build_runner build --delete-conflicting-outputs

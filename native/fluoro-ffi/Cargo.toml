@@ -1,0 +1,17 @@
+[package]
+name = "fluoro-ffi"
+description = "Fluoro C ABI over the core, consumed by Dart through dart:ffi."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+fluoro-core = { path = "../fluoro-core" }
+
+[build-dependencies]
+cbindgen = { version = "0.29", default-features = false }

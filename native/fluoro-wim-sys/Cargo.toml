@@ -1,0 +1,15 @@
+[package]
+name = "fluoro-wim-sys"
+description = "Raw bindings to a vendored, statically linked wimlib (WIM and ESD files)."
+version.workspace = true
+edition.workspace = true
+# wimlib 1.14.4 is LGPL-3.0-or-later (GPL-3.0-or-later for its programs, which are not built).
+license = "LGPL-3.0-or-later"
+publish.workspace = true
+links = "wim"
+build = "build.rs"
+# The vendored C sources are compiled, never linted.
+exclude = ["vendor"]
+
+[build-dependencies]
+cc = "1"

@@ -1,0 +1,54 @@
+name: fluoro
+description: Make bootable USB drives from Windows and Linux images.
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.13.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  auto_route: ^11.2.0
+  flutter_bloc: ^9.1.2
+  flutter_essentials_kit: ^2.9.1
+  freezed_annotation: ^3.1.0
+  intl: any
+  json_annotation: ^4.8.1
+  path_provider: ^2.1.2
+  pine: ^1.0.4
+  provider: ^6.1.5+1
+  rxdart: ^0.28.0
+  shared_preferences: ^2.5.2
+  talker: ^5.3.0
+  fluent_ui: ^4.18.1
+  hooks: ^2.2.0
+  code_assets: ^2.2.0
+  ffi: ^2.2.0
+  file_selector: ^1.1.0
+  file_selector_platform_interface: ^2.7.0
+  collection: ^1.19.1
+  cross_file: ^0.3.5+5
+  desktop_drop: ^0.8.4
+  dart_mapper: ^1.1.2
+  path: ^1.9.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  auto_route_generator: ^10.7.0
+  bloc_test: ^10.0.1
+  build_runner: ^2.16.0
+  data_fixture_dart: ^3.0.0
+  flutter_lints: ^6.0.0
+  freezed: ^4.0.3
+  json_serializable: ^6.7.1
+  mockito: ^5.4.4
+  mocktail: ^1.0.5
+  ffigen: ^23.0.0
+  dart_mapper_generator: ^1.1.2
+
+flutter:
+  generate: true
+  uses-material-design: true

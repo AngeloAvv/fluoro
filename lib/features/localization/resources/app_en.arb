@@ -1,0 +1,185 @@
+{
+  "app_name": "Fluoro",
+  "error_generic": "Something went wrong!",
+  "hello_world": "Hello world!",
+  "@hello_world": {
+    "description": "The hello world label"
+  },
+  "settings_app": "App",
+  "settings_theme": "Theme",
+  "settings_dark_mode": "Dark Mode",
+  "theme_system": "System",
+  "theme_light": "Light",
+  "theme_dark": "Dark",
+  "title_settings": "Settings",
+  "error_image_unreadable": "The file could not be read.",
+  "error_image_not_an_image": "This file is not a disk image.",
+  "step_image": "Image",
+  "step_customization": "Customization",
+  "customization_title": "Customize Windows Setup",
+  "customization_remove_requirements": "Remove the TPM 2.0, Secure Boot and 4 GB RAM requirements",
+  "customization_remove_online_account": "Remove the online Microsoft account requirement",
+  "customization_skip_privacy_questions": "Skip the privacy and data collection questions",
+  "customization_disable_bitlocker": "Disable automatic BitLocker device encryption",
+  "customization_create_local_account": "Create a local account",
+  "customization_local_account_name": "Account name",
+  "customization_local_account_hint": "No password is set: Windows asks for one the first time this account signs in.",
+  "customization_account_name_empty": "Enter a name for the account.",
+  "customization_account_name_too_long": "The name can have at most 20 characters.",
+  "customization_account_name_forbidden_character": "The name cannot contain \\ / \" [ ] : ; | = , + * ? < > @.",
+  "customization_account_name_bad_edges": "The name cannot start or end with a space, or end with a period.",
+  "customization_account_name_reserved": "This name belongs to a Windows built-in account. Pick another one.",
+  "step_drive": "Drive",
+  "step_flash": "Flash",
+  "image_step_title": "Select an Image",
+  "image_drop_hint": "Drag an Image here, or choose one from your computer.",
+  "image_select_button": "Select Image",
+  "image_change_button": "Change Image",
+  "image_inspecting": "Reading the Image…",
+  "image_detail_size": "Size",
+  "image_detail_kind": "Kind",
+  "image_detail_label": "Volume label",
+  "image_kind_windows_installer": "Windows installer",
+  "image_kind_hybrid_linux": "Linux",
+  "image_kind_unknown": "Unknown",
+  "image_detail_compression": "Compression",
+  "image_detail_compressed_size": "Compressed size",
+  "image_raw_only_notice": "Compressed Images can only be copied Raw, byte for byte: the Windows options are not available.",
+  "image_size_lower_bound_notice": "The size of the Image once decompressed is not known: it is at least the size shown and may not fit on the Drive.",
+  "image_unknown_notice": "Fluoro does not recognize this Image. It can only be copied Raw, byte for byte.",
+  "drive_step_title": "Select a Drive",
+  "drive_none": "No removable Drive found. Plug one in and it will appear here.",
+  "drive_tag_system": "System disk",
+  "drive_tag_too_small": "Too small for this Image",
+  "drive_large_warning": "This Drive is larger than 128 GB. Make sure it is the one you mean.",
+  "drive_advanced": "Advanced",
+  "drive_show_all": "Show all drives",
+  "drive_retry_button": "Try again",
+  "error_drives_unavailable": "Fluoro could not list your Drives. Make sure the disk service of your system (udisks2 on Linux) is running.",
+  "error_drives_unsupported": "Listing Drives is not supported on this system yet.",
+  "flash_button": "Flash",
+  "flash_confirm_title": "Erase this Drive?",
+  "flash_confirm_message": "All data on {drive} will be erased and replaced by {image}. This cannot be undone.",
+  "@flash_confirm_message": {
+    "placeholders": {
+      "drive": {
+        "type": "String"
+      },
+      "image": {
+        "type": "String"
+      }
+    }
+  },
+  "flash_confirm_action": "Erase and Flash",
+  "flash_confirm_cancel": "Cancel",
+  "flash_confirm_unknown_warning": "Fluoro does not recognize {image}. If it is not a bootable disk image, the Drive will not boot.",
+  "@flash_confirm_unknown_warning": {
+    "placeholders": {
+      "image": {
+        "type": "String"
+      }
+    }
+  },
+  "flash_confirm_unknown_checkbox": "I understand, copy it Raw anyway",
+  "flash_phase_preparing": "Preparing the Drive… You may be asked for your password.",
+  "flash_phase_writing": "Writing the Image",
+  "flash_phase_finishing": "Finishing up and ejecting the Drive",
+  "flash_phase_verifying": "Verifying the Drive against the Image",
+  "flash_verify_after_flashing": "Verify after flashing",
+  "flash_phase_partitioning": "Writing the partition table",
+  "flash_phase_formatting": "Formatting the Drive",
+  "flash_phase_copying": "Copying the Image's files",
+  "flash_phase_splitting": "Splitting the Windows image to fit the Drive",
+  "flash_phase_customizing": "Customizing the Windows setup",
+  "flash_phase_converting": "Preparing Windows image",
+  "flash_percent": "{percent}%",
+  "@flash_percent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "flash_speed": "{speed}/s",
+  "@flash_speed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "flash_remaining": "{minutes} min {seconds} s remaining",
+  "@flash_remaining": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "flash_success_title": "Flash complete",
+  "flash_success_message": "The Drive is ready and was ejected: you can unplug it.",
+  "flash_another": "Flash another",
+  "flash_error_title": "The Flash failed",
+  "flash_error_back": "Back",
+  "error_flash_system_drive": "This Drive is the one your computer runs from. Fluoro will never write to it.",
+  "error_flash_drive_too_small": "The Image does not fit on this Drive.",
+  "error_flash_drive_not_found": "The Drive is no longer connected.",
+  "error_flash_image_unreadable": "Fluoro could not read the Image.",
+  "error_flash_unsupported": "This kind of Image cannot be flashed yet.",
+  "error_flash_access_denied": "Access to the Drive was refused. Fluoro needs your permission to write to it.",
+  "error_flash_access_unavailable": "Fluoro could not reach the service that grants access to Drives (udisks2 on Linux, the Fluoro helper on Windows). Make sure it is running.",
+  "error_flash_unmount_failed": "The Drive is in use and could not be unmounted. Close the programs using it and try again.",
+  "error_flash_verification_failed": "The Drive does not contain what the Image does: it may be faulty. Try again or use another Drive.",
+  "error_flash_eject_failed": "The Drive was written but could not be ejected. Remove it safely from your file manager.",
+  "error_flash_customization_failed": "Fluoro could not apply the Windows customization to the installer. Try again, or turn the customization off.",
+  "error_flash_not_enough_temporary_space": "There is not enough free space for the temporary files needed to prepare the Windows image. Free some space on your disk, or on the disk used for temporary files, and try again.",
+  "error_flash_conversion_failed": "Fluoro could not prepare the Windows image on this computer. Nothing was written to the Drive. Try again, or use another Windows image.",
+  "error_flash_cancelled": "The Flash was cancelled.",
+  "flash_stop": "Cancel Flash",
+  "flash_stopping": "Cancelling…",
+  "flash_stop_confirm_title": "Cancel the Flash?",
+  "flash_stop_confirm_message": "The Drive will be left unusable until you flash it again. Fluoro will not format or restore it.",
+  "flash_stop_confirm_keep": "Keep flashing",
+  "flash_stop_confirm_action": "Cancel the Flash",
+  "flash_cancelled_title": "Flash cancelled",
+  "flash_cancelled_message": "The Flash was stopped half way. The Drive is unusable until you flash it again; Fluoro did not format or restore it.",
+  "error_flash_drive_removed": "The Drive was unplugged during the Flash. Plug it back in and start over.",
+  "error_flash_write_failed": "Writing to the Drive failed. The Drive may be faulty or full.",
+  "flash_options_partition_scheme": "Partition scheme",
+  "flash_options_volume_label": "Volume label",
+  "flash_partition_scheme_mbr": "MBR (BIOS and UEFI)",
+  "flash_partition_scheme_gpt": "GPT (UEFI only)",
+  "flash_volume_label_empty": "Enter a label.",
+  "flash_volume_label_too_long": "A label holds at most 11 characters.",
+  "flash_volume_label_forbidden_character": "A label cannot contain accents or any of \" * + , . / : ; < = > ? [ \\ ] |",
+  "customization_apply_regional_settings": "Use my Windows regional settings",
+  "customization_regional_settings_hint": "Language {language}, keyboard {keyboard}, time zone {timeZone}. Windows shows its own language.",
+  "@customization_regional_settings_hint": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      },
+      "keyboard": {
+        "type": "String"
+      },
+      "timeZone": {
+        "type": "String"
+      }
+    }
+  },
+  "error_regional_settings_unavailable": "Fluoro could not read the regional settings of your Windows account.",
+  "step_back_button": "Back",
+  "step_next_button": "Next",
+  "customization_recap_local_account": "Local account: {name}",
+  "@customization_recap_local_account": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "customization_recap_none": "No Customization selected: the installer stays stock."
+}
