@@ -90,6 +90,8 @@ Flutter UI (fluent_ui)  ──  dart:ffi  ──▶  fluoro-ffi  ──▶  fluo
 - A recent stable [Rust](https://rustup.rs) toolchain (`cargo` must be on your `PATH`)
 - `libclang` (for ffigen)
 - Linux only: `clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev`
+- Windows only: Visual Studio with the C++ desktop workload and LLVM `clang-cl` (set `CC=clang-cl`: wimlib needs GNU C
+  extensions that `cl.exe` does not have)
 
 ### Run it
 
